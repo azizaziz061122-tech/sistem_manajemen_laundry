@@ -126,15 +126,15 @@ public function getTransactions(): array {
     return $this->db->query($sql)->fetchAll();
 }
 
-    public function updateStatus(int $id, string $status): bool {
-        // Percabangan: hanya status yang diizinkan yang dapat disimpan.
-        $allowed = ['Menunggu', 'Diproses', 'Selesai', 'Diambil'];
-        if (!in_array($status, $allowed, true)) {
-            throw new InvalidArgumentException("Status tidak valid.");
-        }
-        $stmt = $this->db->prepare("UPDATE transaksi SET status = ? WHERE id = ?");
-        return $stmt->execute([$status, $id]);
+public function updateStatus(int $id, string $status): bool {
+    // Percabangan: hanya status yang diizinkan yang dapat disimpan.
+    $allowed = ['Menunggu', 'Diproses', 'Selesai', 'Diambil'];
+    if (!in_array($status, $allowed, true)) {
+        throw new InvalidArgumentException("Status tidak valid.");
     }
+    $stmt = $this->db->prepare("UPDATE transaksi SET status = ? WHERE id = ?");
+    return $stmt->execute([$status, $id]);
+}
 
     public function rupiah(float $angka): string {
         return "Rp " . number_format($angka, 0, ',', '.');
